@@ -1,0 +1,23 @@
+<nav class="navbar glass fixed top-0 w-full z-50 px-6 py-3 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-2">
+        <div
+            class="logo-icon bg-primary w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold shadow-md">
+            I
+        </div>
+        <span class="text-xl font-bold tracking-tight text-main">IIEST <span
+                class="text-primary text-secondary">Federation</span></span>
+    </div>
+
+    <div class="flex items-center gap-4">
+        <ng-container *ngIf="isLoggedIn">
+            <a routerLink="/" routerLinkActive="text-primary"
+                class="text-sm font-medium hover:text-primary transition-colors">Tasks</a>
+            <button (click)="logout()" class="btn btn-primary text-sm">Logout</button>
+        </ng-container>
+        <ng-container *ngIf="!isLoggedIn">
+            <a routerLink="/login" class="text-sm font-medium hover:text-primary transition-colors">Login</a>
+            <a routerLink="/register" class="btn btn-primary text-sm ml-2">Register</a>
+        </ng-container>
+    </div>
+</nav>
+<div class="pt-20"></div>

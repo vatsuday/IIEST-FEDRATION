@@ -1,0 +1,167 @@
+<div class="max-w-7xl mx-auto px-6 py-8 animate-in fade-in duration-700">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
+        <div>
+            <h1 class="text-4xl font-bold text-main mb-2">My Journey</h1>
+            <p class="text-muted flex items-center gap-2">
+                <span
+                    class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-primary/10 text-primary">Priority
+                    Focused</span>
+                Manage your goals and daily achievements efficiently in a structured view.
+            </p>
+        </div>
+        <button routerLink="/tasks/new"
+            class="btn btn-primary px-6 py-3 rounded-xl shadow-lg shadow-primary/20 flex items-center gap-2 font-semibold">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            New Achievement
+        </button>
+    </div>
+
+    <div *ngIf="errorMessage"
+        class="mb-8 p-4 bg-red-50 border border-red-100 text-red-600 text-sm rounded-xl font-medium flex items-center gap-3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        {{ errorMessage }}
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="tasks.length === 0 && !errorMessage"
+        class="text-center py-24 glass rounded-3xl border-2 border-dashed border-border/50">
+        <div class="bg-slate-100 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl">
+            ✨
+        </div>
+        <h3 class="text-2xl font-bold text-main mb-2">Clear Skies!</h3>
+        <p class="text-muted mb-8 max-w-xs mx-auto">Your list is empty. Start your journey by adding a new task today.
+        </p>
+        <button routerLink="/tasks/new" class="btn btn-primary py-3 px-8 rounded-xl font-semibold">Get Started</button>
+    </div>
+
+    <!-- Tabular View -->
+    <div class="overflow-hidden glass rounded-3xl border border-border/50 shadow-xl" *ngIf="tasks.length > 0">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-50/50">
+                        <th
+                            class="px-6 py-5 text-sm font-bold text-main uppercase tracking-wider border-b border-border/50">
+                            Task</th>
+                        <th
+                            class="px-6 py-5 text-sm font-bold text-main uppercase tracking-wider border-b border-border/50 text-center">
+                            Priority</th>
+                        <th
+                            class="px-6 py-5 text-sm font-bold text-main uppercase tracking-wider border-b border-border/50 text-center">
+                            Target Date</th>
+                        <th
+                            class="px-6 py-5 text-sm font-bold text-main uppercase tracking-wider border-b border-border/50 text-center">
+                            Status</th>
+                        <th
+                            class="px-6 py-5 text-sm font-bold text-main uppercase tracking-wider border-b border-border/50 text-right">
+                            Progress</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-border/30">
+                    <tr *ngFor="let task of tasks" class="group hover:bg-primary/5 transition-all duration-300">
+                        <!-- Title & Description -->
+                        <td class="px-6 py-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-1.5 h-12 rounded-full hidden sm:block" [ngClass]="{
+                  'bg-red-500': task.priorityLabel === 'High',
+                  'bg-amber-500': task.priorityLabel === 'Medium',
+                  'bg-emerald-500': task.priorityLabel === 'Low'
+                }"></div>
+                                <div>
+                                    <div
+                                        class="font-bold text-main text-lg group-hover:text-primary transition-colors duration-300">
+                                        {{ task.title }}</div>
+                                    <div class="text-muted text-sm line-clamp-1 max-w-md">{{ task.description || 'Focus
+                                        on progress.' }}</div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <!-- Priority Badge -->
+                        <td class="px-6 py-6 text-center">
+                            <span
+                                class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest leading-none"
+                                [ngClass]="{
+                'bg-red-50 text-red-600 border border-red-100': task.priorityLabel === 'High',
+                'bg-amber-50 text-amber-600 border border-amber-100': task.priorityLabel === 'Medium',
+                'bg-emerald-50 text-emerald-600 border border-emerald-100': task.priorityLabel === 'Low'
+              }">
+                                {{ task.priorityLabel }}
+                            </span>
+                        </td>
+
+                        <!-- Due Date -->
+                        <td class="px-6 py-6 text-center">
+                            <div
+                                class="inline-flex items-center text-sm font-medium text-main bg-slate-50 px-3 py-1.5 rounded-lg border border-border/50 group-hover:bg-white group-hover:border-primary/20 transition-all">
+                                <svg class="mr-2 text-primary" xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                {{ task.dueDate | date:'MMM d, y' }}
+                            </div>
+                        </td>
+
+                        <!-- Status Indicator -->
+                        <td class="px-6 py-6 text-center">
+                            <div class="inline-flex items-center gap-2 mx-auto">
+                                <div class="w-2 h-2 rounded-full" [ngClass]="{
+                  'bg-slate-300': task.status === 'Created',
+                  'bg-blue-400 animate-pulse': task.status === 'In Progress',
+                  'bg-emerald-500': task.status === 'Completed'
+                }"></div>
+                                <span class="text-xs font-bold text-main/80 uppercase tracking-tight">{{ task.status
+                                    }}</span>
+                            </div>
+                        </td>
+
+                        <!-- Actions -->
+                        <td class="px-6 py-6 text-right">
+                            <div
+                                class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <button (click)="editTask(task._id)"
+                                    class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-50 text-slate-600 hover:bg-primary hover:text-white transition-all duration-300 shadow-sm border border-border/50 hover:border-transparent"
+                                    title="Edit">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+                                </button>
+                                <button (click)="deleteTask(task._id)"
+                                    class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-50 text-slate-400 hover:bg-red-500 hover:text-white transition-all duration-300 shadow-sm border border-border/50 hover:border-transparent"
+                                    title="Delete">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path
+                                            d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                        </path>
+                                        <line x1="10" y1="11" x2="10" y2="17"></line>
+                                        <line x1="14" y1="11" x2="14" y2="17"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

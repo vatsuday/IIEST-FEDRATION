@@ -1,0 +1,43 @@
+<div class="min-h-[calc(100-64px)] flex items-center justify-center p-6">
+  <div class="card w-full max-w-md animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-bold text-main mb-2">Welcome Back</h2>
+      <p class="text-muted">Enter your credentials to access your account</p>
+    </div>
+
+    <div *ngIf="errorMessage"
+      class="mb-6 p-4 bg-red-50 border border-red-100 text-red-600 text-sm rounded-lg text-center font-medium">
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="login()" #loginForm="ngForm" class="space-y-6">
+      <div>
+        <label class="block text-sm font-semibold text-main mb-2" for="email">Email Address</label>
+        <input
+          class="w-full px-4 py-3 border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all bg-slate-50 focus:bg-white"
+          id="email" type="email" name="email" placeholder="name@example.com" [(ngModel)]="credentials.email" required>
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-main mb-2" for="password">Password</label>
+        <input
+          class="w-full px-4 py-3 border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all bg-slate-50 focus:bg-white"
+          id="password" type="password" name="password" placeholder="••••••••" [(ngModel)]="credentials.password"
+          required>
+      </div>
+
+      <button
+        class="btn btn-primary w-full py-4 rounded-xl text-base shadow-lg shadow-primary/20 hover:shadow-primary/30 active:transform active:scale-[0.98]"
+        type="submit" [disabled]="!loginForm.form.valid">
+        Continue
+      </button>
+
+      <div class="pt-4 text-center border-t border-border">
+        <p class="text-sm text-muted">
+          New to IIEST Federation?
+          <a routerLink="/register" class="text-primary font-semibold hover:underline">Create an account</a>
+        </p>
+      </div>
+    </form>
+  </div>
+</div>
